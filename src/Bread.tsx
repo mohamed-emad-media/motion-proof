@@ -203,7 +203,7 @@ export const Bread: React.FC = () => {
           <div
             style={{
               fontFamily: 'KufiBlack',
-              fontSize: 150,
+              fontSize: 116,
               fontWeight: 900,
               backgroundImage: `linear-gradient(100deg,#ffffff 0%,${GOLD} 30%,${PINK} 50%,#ffffff 70%)`,
               backgroundSize: '320% 100%',
@@ -273,7 +273,7 @@ export const Bread: React.FC = () => {
         <div
           style={{
             position: 'absolute',
-            top: 430,
+            top: 470,
             left: 40,
             right: 40,
             height: 700,
@@ -404,8 +404,8 @@ export const Bread: React.FC = () => {
             style={{
               marginTop: 60,
               fontFamily: 'NotoArabic',
-              fontSize: 26,
-              lineHeight: 1.6,
+              fontSize: 28,
+              lineHeight: 1.7,
               color: '#8fa2c4',
               maxWidth: 760,
               opacity: interpolate(frame, [592, 610], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}),
