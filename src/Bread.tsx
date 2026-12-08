@@ -68,6 +68,49 @@ const LoafRow: React.FC<{frame: number; fps: number; start: number; n: number; c
   </div>
 );
 
+
+const Column: React.FC<{value: number; unit: string; label: string; h: number; color: string}> = ({
+  value,
+  unit,
+  label,
+  h,
+  color,
+}) => (
+  <div style={{width: 320, position: 'relative', height: h + 210}}>
+    <div style={{position: 'absolute', bottom: h + 70, left: 0, right: 0, textAlign: 'center'}}>
+      <div style={{fontFamily: 'KufiBlack', fontSize: 96, color}}>{ar(value)}</div>
+      <div style={{fontFamily: 'NotoArabic', fontSize: 36, color: '#cfdcf5'}}>{unit}</div>
+    </div>
+    <div
+      style={{
+        position: 'absolute',
+        bottom: 56,
+        left: '50%',
+        marginLeft: -95,
+        width: 190,
+        height: h,
+        borderRadius: 18,
+        background: `linear-gradient(180deg,${color},${color}33)`,
+        boxShadow: `0 0 40px ${color}55`,
+      }}
+    />
+    <div
+      style={{
+        position: 'absolute',
+        bottom: 6,
+        left: 0,
+        right: 0,
+        textAlign: 'center',
+        fontFamily: 'NotoArabic',
+        fontSize: 34,
+        color: '#9fb0d0',
+      }}
+    >
+      {label}
+    </div>
+  </div>
+);
+
 const Captions: React.FC<{frame: number; fps: number}> = ({frame, fps}) => {
   const caps = [
     {from: 8, to: 117, text: 'في مصر بنخبز ٢٧٥ مليون رغيف في اليوم'},
@@ -190,7 +233,7 @@ export const Bread: React.FC = () => {
         <div
           style={{
             position: 'absolute',
-            top: 690,
+            top: 650,
             left: 0,
             right: 0,
             opacity: interpolate(frame, [26, 40], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}),
@@ -214,7 +257,7 @@ export const Bread: React.FC = () => {
         <div
           style={{
             position: 'absolute',
-            top: 300,
+            top: 250,
             left: 0,
             right: 0,
             textAlign: 'center',
@@ -230,52 +273,24 @@ export const Bread: React.FC = () => {
         <div
           style={{
             position: 'absolute',
-            top: 470,
-            left: 0,
-            right: 0,
+            top: 430,
+            left: 40,
+            right: 40,
+            height: 700,
             display: 'flex',
-            justifyContent: 'center',
+            flexDirection: 'row',
             alignItems: 'flex-end',
-            gap: 90,
-            height: 640,
-            direction: 'ltr',
+            justifyContent: 'space-around',
+            direction: 'rtl',
           }}
         >
-          <div style={{textAlign: 'center'}}>
-            <div style={{fontFamily: 'KufiBlack', fontSize: 96, color: CYAN}}>{ar(d20)}</div>
-            <div style={{fontFamily: 'NotoArabic', fontSize: 38, color: '#cfdcf5'}}>قرش</div>
-            <div
-              style={{
-                width: 190,
-                marginTop: 18,
-                borderRadius: 18,
-                background: `linear-gradient(180deg,${CYAN},${CYAN}33)`,
-                height: interpolate(pop(frame, fps, 196), [0, 1], [0, 190]),
-                boxShadow: `0 0 40px ${CYAN}55`,
-              }}
-            />
-            <div style={{fontFamily: 'NotoArabic', fontSize: 34, color: '#9fb0d0', marginTop: 12}}>سعره</div>
-          </div>
-          <div style={{textAlign: 'center'}}>
-            <div style={{fontFamily: 'KufiBlack', fontSize: 96, color: GOLD}}>{ar(d135)}</div>
-            <div style={{fontFamily: 'NotoArabic', fontSize: 38, color: '#cfdcf5'}}>قرش</div>
-            <div
-              style={{
-                width: 190,
-                marginTop: 18,
-                borderRadius: 18,
-                background: `linear-gradient(180deg,${GOLD},${GOLD}33)`,
-                height: interpolate(pop(frame, fps, 250), [0, 1], [0, 470]),
-                boxShadow: `0 0 40px ${GOLD}55`,
-              }}
-            />
-            <div style={{fontFamily: 'NotoArabic', fontSize: 34, color: '#9fb0d0', marginTop: 12}}>تكلفته الحقيقية</div>
-          </div>
+          <Column value={d20} unit="قرش" label="سعره في السوق" h={190} color={CYAN} />
+          <Column value={d135} unit="قرش" label="تكلفته الحقيقية" h={470} color={GOLD} />
         </div>
         <div
           style={{
             position: 'absolute',
-            bottom: 380,
+            bottom: 330,
             left: 0,
             right: 0,
             display: 'flex',
@@ -384,6 +399,19 @@ export const Bread: React.FC = () => {
             }}
           >
             متابعة عشان تعرف أكتر
+          </div>
+          <div
+            style={{
+              marginTop: 60,
+              fontFamily: 'NotoArabic',
+              fontSize: 26,
+              lineHeight: 1.6,
+              color: '#8fa2c4',
+              maxWidth: 760,
+              opacity: interpolate(frame, [592, 610], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}),
+            }}
+          >
+            المصادر: تصريح رئيس الوزراء · وزارة التموين (ديسمبر ٢٠٢٤) · اليوم السابع
           </div>
         </div>
       </AbsoluteFill>
