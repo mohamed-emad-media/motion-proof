@@ -81,6 +81,7 @@ const BEATS: Beat[] = [
     lines: [
       {t: 'نفس الباب', size: 118, delay: 0},
       {t: 'تلات نهايات', size: 150, delay: 34, color: GOLD, weight: 700},
+      {t: 'متنساش تتابعني وقولي عايز القصة الجاية عن مين', size: 44, delay: 132, color: STEEL},
     ],
   },
 ];
@@ -389,6 +390,26 @@ export const Legends: React.FC = () => {
             );
           })}
         </AbsoluteFill>
+
+        {/* channel signature line at the open */}
+        <div
+          style={{
+            position: 'absolute',
+            left: 60,
+            right: 60,
+            top: 232,
+            textAlign: 'center',
+            fontFamily: 'NotoArabic, sans-serif',
+            fontWeight: 700,
+            fontSize: 54,
+            color: GOLD,
+            opacity:
+              interpolate(frame, [4, 24], [0, 1], CLAMP) * interpolate(frame, [116, 134], [1, 0], CLAMP),
+            textShadow: '0 6px 30px rgba(0,0,0,0.9)',
+          }}
+        >
+          متنساش تصلي علي النبي
+        </div>
 
         {/* brand */}
         <div
