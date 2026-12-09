@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Audio, Easing, Img, interpolate, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Audio, Easing, Img, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import {useFonts} from './lib';
 
 const GRAIN = `url("data:image/svg+xml;utf8,${encodeURIComponent(
@@ -8,7 +8,8 @@ const GRAIN = `url("data:image/svg+xml;utf8,${encodeURIComponent(
 
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 
-export const ZTEST_FRAMES = 429;
+export const OPEN_FRAMES = 36;
+export const ZTEST_FRAMES = 429 + OPEN_FRAMES;
 
 type Shot = {src: string; start: number; end: number; z: [number, number]; y: [number, number]};
 
@@ -82,7 +83,7 @@ const Word: React.FC<{w: string; i: number; frame: number; from: number; color: 
 
 const Line: React.FC<{line: LineT; frame: number}> = ({line, frame}) => {
   const inOp = interpolate(frame, [line.from, line.from + 7], [0, 1], clamp);
-  const outOp = line.to >= ZTEST_FRAMES ? 1 : interpolate(frame, [line.to - 7, line.to], [1, 0], clamp);
+  const outOp = line.to >= 429 ? 1 : interpolate(frame, [line.to - 7, line.to], [1, 0], clamp);
   const op = Math.min(inOp, outOp);
   if (op <= 0.001) return null;
   const color = line.color ?? '#EAF0F7';
@@ -112,7 +113,47 @@ const Line: React.FC<{line: LineT; frame: number}> = ({line, frame}) => {
   );
 };
 
-export const KakaTest: React.FC = () => {
+const Opener: React.FC = () => {
+  const f = useCurrentFrame();
+  const op = Math.min(
+    interpolate(f, [0, 8], [0, 1], clamp),
+    interpolate(f, [OPEN_FRAMES - 6, OPEN_FRAMES + 4], [1, 0], clamp)
+  );
+  const ruleW = interpolate(f, [6, 26], [0, 300], {...clamp, easing: Easing.out(Easing.cubic)});
+  return (
+    <AbsoluteFill style={{backgroundColor: '#04070c', opacity: op, alignItems: 'center', justifyContent: 'center'}}>
+      <AbsoluteFill
+        style={{
+          background: 'radial-gradient(ellipse at 50% 45%, rgba(233,183,90,0.16), rgba(4,7,12,0) 58%)',
+        }}
+      />
+      <div
+        style={{
+          direction: 'rtl',
+          fontFamily: 'NotoArabic',
+          fontWeight: 700,
+          fontSize: 58,
+          color: '#F7E9C8',
+          textAlign: 'center',
+          padding: '0 90px',
+          textShadow: '0 0 70px rgba(233,183,90,0.35), 0 8px 30px rgba(0,0,0,0.9)',
+        }}
+      >
+        متنساش تصلي علي النبي
+      </div>
+      <div
+        style={{
+          height: 2,
+          width: ruleW,
+          marginTop: 34,
+          background: 'linear-gradient(90deg, rgba(233,183,90,0), rgba(233,183,90,0.9), rgba(233,183,90,0))',
+        }}
+      />
+    </AbsoluteFill>
+  );
+};
+
+const ZBody: React.FC = () => {
   const frame = useCurrentFrame();
   const ready = useFonts();
   if (!ready) return <AbsoluteFill style={{backgroundColor: '#04070c'}} />;
@@ -177,6 +218,17 @@ export const KakaTest: React.FC = () => {
           ما وراء الأسطورة
         </div>
       </AbsoluteFill>
+    </AbsoluteFill>
+  );
+};
+
+export const KakaTest: React.FC = () => {
+  return (
+    <AbsoluteFill style={{backgroundColor: '#04070c'}}>
+      <Opener />
+      <Sequence from={OPEN_FRAMES} layout="none">
+        <ZBody />
+      </Sequence>
     </AbsoluteFill>
   );
 };
