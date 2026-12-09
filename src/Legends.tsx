@@ -12,9 +12,9 @@ import {
 import {ar, useFonts} from './lib';
 
 /* ------------------------------------------------------------------ *
- * «ما وراء الأسطورة» — نفس الباب، تلات نهايات
+ * «ما وراء الأسطورة» — one dark-cinematic short per player:
  * Kaká (2009-2013) · Isco (2013-2022) · Kroos (2014-2024)
- * Dark cinematic kinetic typography, drawn entirely in code.
+ * Everything drawn in code: floodlights, stadium, silhouette, kinetic type.
  * ------------------------------------------------------------------ */
 
 const CLAMP = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
@@ -24,75 +24,6 @@ const GOLD_DIM = '#A9843C';
 const STEEL = '#8FA0B4';
 const WHITE = '#F2F3F5';
 const RED = '#B3231F';
-
-const SECTIONS = [0, 135, 450, 780, 1140, 1440];
-
-type Line = {t: string; size: number; delay: number; color?: string; weight?: number; track?: number};
-type Beat = {in: number; out: number; lines: Line[]; center?: boolean};
-
-const BEATS: Beat[] = [
-  {
-    in: 14,
-    out: 134,
-    lines: [
-      {t: 'تلاتة دخلوا', size: 118, delay: 0},
-      {t: 'من نفس الباب', size: 118, delay: 26, color: GOLD},
-      {t: 'سانتياجو بيرنابيو', size: 44, delay: 62, color: STEEL, track: 6},
-    ],
-  },
-  {
-    in: 148,
-    out: 448,
-    lines: [
-      {t: '٢٠٠٩', size: 200, delay: 0, color: GOLD, weight: 700},
-      {t: 'كاكا جه وهو أحسن لاعب في العالم', size: 70, delay: 22},
-      {t: 'الكورة الذهبية ٢٠٠٧', size: 52, delay: 56, color: STEEL},
-      {t: '٨٥ ماتش في الليجا · ٢٣ هدف', size: 60, delay: 104},
-      {t: 'ومشي ٢٠١٣', size: 88, delay: 168, color: GOLD},
-    ],
-  },
-  {
-    in: 462,
-    out: 778,
-    lines: [
-      {t: '٢٠١٣', size: 200, delay: 0, color: GOLD, weight: 700},
-      {t: 'إيسكو.. جاي من مالاجا وعمره ٢١ سنة', size: 60, delay: 22},
-      {t: '٣٥٣ ماتش', size: 108, delay: 78},
-      {t: '١٩ بطولة · منهم ٥ دوري أبطال', size: 56, delay: 120, color: STEEL},
-      {t: '٩ سنين.. ومشي ٢٠٢٢', size: 80, delay: 186, color: GOLD},
-    ],
-  },
-  {
-    in: 792,
-    out: 1138,
-    lines: [
-      {t: '٢٠١٤', size: 200, delay: 0, color: GOLD, weight: 700},
-      {t: 'كروس جه من بايرن', size: 78, delay: 22},
-      {t: '١٠ سنين · ٤٦٥ ماتش', size: 92, delay: 74},
-      {t: '٢٣ بطولة', size: 92, delay: 122},
-      {t: 'وفي آخر ماتش ليه.. رفع دوري الأبطال السادس', size: 52, delay: 176, color: STEEL},
-      {t: 'ومشي', size: 112, delay: 258, color: GOLD},
-    ],
-  },
-  {
-    in: 1152,
-    out: 1440,
-    center: true,
-    lines: [
-      {t: 'نفس الباب', size: 118, delay: 0},
-      {t: 'تلات نهايات', size: 150, delay: 34, color: GOLD, weight: 700},
-      {t: 'متنساش تتابعني وقولي عايز القصة الجاية عن مين', size: 44, delay: 132, color: STEEL},
-    ],
-  },
-];
-
-// No shirt numbers: the numbers worn at Madrid are not confirmed for all three,
-// and a wrong number on a shirt is a factual error a fan would catch instantly.
-const JERSEYS = [
-  {from: 0, to: 460, tint: GOLD},
-  {from: 460, to: 790, tint: STEEL},
-  {from: 790, to: 1150, tint: GOLD},
-];
 
 const Reveal: React.FC<{
   frame: number;
@@ -298,18 +229,233 @@ const Jersey: React.FC<{
   );
 };
 
-export const Legends: React.FC = () => {
-  const frame = useCurrentFrame();
-  const {durationInFrames} = useVideoConfig();
-  const fontsReady = useFonts();
 
-  const push = interpolate(frame, [0, durationInFrames], [1, 1.07], CLAMP);
-  const flash = SECTIONS.slice(1, 5).reduce((acc, s) => {
+type Line = {t: string; size: number; delay: number; color?: string; weight?: number; track?: number};
+type Beat = {in: number; out: number; lines: Line[]; center?: boolean};
+type PlayerDef = {
+  key: string;
+  audio: string;
+  frames: number;
+  tint: string;
+  beats: Beat[];
+};
+
+const SIG = 'متنساش تتابعني وقولي عايز القصة الجاية عن مين';
+
+export const PLAYERS: Record<string, PlayerDef> = {
+  kaka: {
+    key: 'kaka',
+    audio: 'audio/kaka.m4a',
+    frames: 1500,
+    tint: '#E9B75A',
+    beats: [
+      {
+        in: 12,
+        out: 158,
+        lines: [
+          {t: 'كاكا', size: 168, delay: 0, color: '#E9B75A', weight: 700},
+          {t: '٢٠٠٩ · الريال جاب أحسن لاعب في العالم', size: 54, delay: 34},
+        ],
+      },
+      {
+        in: 174,
+        out: 476,
+        lines: [
+          {t: '٦٧ مليون يورو', size: 118, delay: 0, color: '#E9B75A', weight: 700},
+          {t: 'تاني أغلى صفقة في وقتها', size: 54, delay: 28},
+          {t: 'وجه من ميلان في يونيو ٢٠٠٩', size: 50, delay: 66, color: '#8FA0B4'},
+        ],
+      },
+      {
+        in: 492,
+        out: 818,
+        lines: [
+          {t: '٤ سنين', size: 140, delay: 0, color: '#E9B75A', weight: 700},
+          {t: '١٢٠ ماتش · ٢٩ هدف · ٣٢ أسيست', size: 60, delay: 30},
+          {t: '٨٥ ماتش في الليجا لوحده', size: 50, delay: 92, color: '#8FA0B4'},
+        ],
+      },
+      {
+        in: 834,
+        out: 1154,
+        lines: [
+          {t: 'بس', size: 104, delay: 0, color: '#E9B75A', weight: 700},
+          {t: 'الركبة وقفت في نص الطريق', size: 64, delay: 26},
+          {t: 'جراحة ٢٠١٠.. وغاب ٨ شهور', size: 52, delay: 78, color: '#8FA0B4'},
+        ],
+      },
+      {
+        in: 1170,
+        out: 1364,
+        lines: [
+          {t: 'كأس الملك ٢٠١١', size: 68, delay: 0},
+          {t: 'والليجا ٢٠١٢ بـ١٠٠ نقطة', size: 68, delay: 44},
+          {t: 'ومشي ٢٠١٣', size: 96, delay: 96, color: '#E9B75A', weight: 700},
+        ],
+      },
+      {
+        in: 1380,
+        out: 1500,
+        center: true,
+        lines: [
+          {t: 'كاكا', size: 126, delay: 0, color: '#E9B75A', weight: 700},
+          {t: '٢٠٠٩ – ٢٠١٣', size: 52, delay: 22, color: '#8FA0B4'},
+          {t: SIG, size: 44, delay: 62, color: '#8FA0B4'},
+        ],
+      },
+    ],
+  },
+  isco: {
+    key: 'isco',
+    audio: 'audio/isco.m4a',
+    frames: 1560,
+    tint: '#9DB2C6',
+    beats: [
+      {
+        in: 12,
+        out: 164,
+        lines: [
+          {t: 'إيسكو', size: 168, delay: 0, color: '#E9B75A', weight: 700},
+          {t: '٢٠١٣ · جاي من مالاجا وعمره ٢١ سنة', size: 52, delay: 34},
+        ],
+      },
+      {
+        in: 180,
+        out: 494,
+        lines: [
+          {t: 'أول ماتش', size: 104, delay: 0, color: '#E9B75A', weight: 700},
+          {t: 'هدف وفوز على بيتيس', size: 66, delay: 30},
+          {t: '١٨ أغسطس ٢٠١٣', size: 50, delay: 80, color: '#8FA0B4'},
+        ],
+      },
+      {
+        in: 510,
+        out: 842,
+        lines: [
+          {t: '٩ سنين', size: 140, delay: 0, color: '#E9B75A', weight: 700},
+          {t: '٣٥٣ ماتش · ٥٣ هدف', size: 66, delay: 30},
+          {t: 'في كل البطولات', size: 50, delay: 92, color: '#8FA0B4'},
+        ],
+      },
+      {
+        in: 858,
+        out: 1124,
+        lines: [
+          {t: '١٩ بطولة', size: 124, delay: 0, color: '#E9B75A', weight: 700},
+          {t: '٥ دوري أبطال · ٣ لاليجا', size: 62, delay: 34},
+        ],
+      },
+      {
+        in: 1140,
+        out: 1286,
+        lines: [
+          {t: '٢٠١٧', size: 150, delay: 0, color: '#E9B75A', weight: 700},
+          {t: 'أحسن لاعب في السوبر الأوروبي', size: 56, delay: 30},
+        ],
+      },
+      {
+        in: 1302,
+        out: 1406,
+        lines: [
+          {t: '٢٠٢٢', size: 150, delay: 0, color: '#E9B75A', weight: 700},
+          {t: 'مشي بعد ٩ سنين', size: 66, delay: 30},
+        ],
+      },
+      {
+        in: 1422,
+        out: 1560,
+        center: true,
+        lines: [
+          {t: 'إيسكو', size: 126, delay: 0, color: '#E9B75A', weight: 700},
+          {t: '٢٠١٣ – ٢٠٢٢', size: 52, delay: 22, color: '#8FA0B4'},
+          {t: SIG, size: 44, delay: 58, color: '#8FA0B4'},
+        ],
+      },
+    ],
+  },
+  kroos: {
+    key: 'kroos',
+    audio: 'audio/kroos.m4a',
+    frames: 1620,
+    tint: '#DCC79C',
+    beats: [
+      {
+        in: 12,
+        out: 164,
+        lines: [
+          {t: 'كروس', size: 168, delay: 0, color: '#E9B75A', weight: 700},
+          {t: '٢٠١٤ · جاي من بايرن ميونخ', size: 56, delay: 34},
+        ],
+      },
+      {
+        in: 180,
+        out: 500,
+        lines: [
+          {t: 'أول ماتش', size: 104, delay: 0, color: '#E9B75A', weight: 700},
+          {t: 'السوبر الأوروبي ضد إشبيلية', size: 60, delay: 30},
+          {t: '١٢ أغسطس ٢٠١٤', size: 50, delay: 80, color: '#8FA0B4'},
+        ],
+      },
+      {
+        in: 516,
+        out: 854,
+        lines: [
+          {t: '١٠ سنين', size: 140, delay: 0, color: '#E9B75A', weight: 700},
+          {t: '٤٦٥ ماتش · ٢٨ هدف', size: 66, delay: 30},
+          {t: 'في كل البطولات', size: 50, delay: 92, color: '#8FA0B4'},
+        ],
+      },
+      {
+        in: 870,
+        out: 1136,
+        lines: [
+          {t: '٢٣ بطولة', size: 124, delay: 0, color: '#E9B75A', weight: 700},
+          {t: '٥ دوري أبطال · ٤ لاليجا', size: 62, delay: 34},
+        ],
+      },
+      {
+        in: 1152,
+        out: 1316,
+        lines: [
+          {t: '٦ دوري أبطال في مسيرته', size: 62, delay: 0},
+          {t: 'مفيش حد كسب أكتر منه', size: 86, delay: 40, color: '#E9B75A', weight: 700},
+        ],
+      },
+      {
+        in: 1332,
+        out: 1436,
+        lines: [
+          {t: '٢٠٢٤', size: 150, delay: 0, color: '#E9B75A', weight: 700},
+          {t: 'آخر ماتش: نهائي ويمبلي', size: 60, delay: 30},
+          {t: 'رفع الكأس واعتزل', size: 60, delay: 70},
+        ],
+      },
+      {
+        in: 1452,
+        out: 1620,
+        center: true,
+        lines: [
+          {t: 'كروس', size: 126, delay: 0, color: '#E9B75A', weight: 700},
+          {t: '٢٠١٤ – ٢٠٢٤', size: 52, delay: 22, color: '#8FA0B4'},
+          {t: SIG, size: 44, delay: 58, color: '#8FA0B4'},
+        ],
+      },
+    ],
+  },
+};
+
+const PlayerVideo: React.FC<{def: PlayerDef}> = ({def}) => {
+  const frame = useCurrentFrame();
+  const fontsReady = useFonts();
+  const marks = def.beats.map((b) => b.in);
+
+  const push = interpolate(frame, [0, def.frames], [1, 1.07], CLAMP);
+  const flash = marks.slice(1).reduce((acc, s) => {
     const d = frame - s;
     if (d < 0 || d > 16) return acc;
     return Math.max(acc, 0.30 * Math.exp(-d / 4));
   }, 0);
-  const shake = SECTIONS.slice(1, 5).reduce((acc, s) => {
+  const shake = marks.slice(1).reduce((acc, s) => {
     const dt = (frame - s) / 30;
     if (dt < 0 || dt > 0.5) return acc;
     return acc + 7 * Math.exp(-dt * 12) * Math.sin(dt * 48);
@@ -317,15 +463,15 @@ export const Legends: React.FC = () => {
 
   return (
     <AbsoluteFill style={{backgroundColor: '#05070A'}}>
-      <Audio src={staticFile('audio/legends-trio.m4a')} />
+      <Audio src={staticFile(def.audio)} />
       <AbsoluteFill
         style={{
           transform: `translate(${shake}px, ${shake * 0.4}px) scale(${push})`,
           transformOrigin: '50% 42%',
+          opacity: fontsReady ? 1 : 1,
         }}
       >
         <Backdrop frame={frame} />
-
         <svg viewBox="0 0 1080 1920" width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0}}>
           <defs>
             <filter id="rim"><feGaussianBlur stdDeviation="6" /></filter>
@@ -343,14 +489,11 @@ export const Legends: React.FC = () => {
               <rect x={0} y={700} width={1080} height={960} fill="url(#hemGrad)" />
             </mask>
           </defs>
-          {JERSEYS.map((j, i) => (
-            <Jersey key={i} tint={j.tint} frame={frame} appear={j.from + 10} exit={j.to} />
-          ))}
+          <Jersey tint={def.tint} frame={frame} appear={6} exit={def.frames + 40} />
         </svg>
 
-        {/* kinetic type */}
         <AbsoluteFill>
-          {BEATS.map((b, bi) => {
+          {def.beats.map((b, bi) => {
             if (frame < b.in - 1 || frame > b.out + 14) return null;
             const out = interpolate(frame, [b.out, b.out + 12], [1, 0], CLAMP);
             return (
@@ -364,7 +507,7 @@ export const Legends: React.FC = () => {
                   display: 'flex',
                   flexDirection: 'column',
                   alignItems: 'center',
-                  gap: 26,
+                  gap: 24,
                   opacity: out,
                   fontFamily: 'NotoArabic, sans-serif',
                 }}
@@ -375,7 +518,7 @@ export const Legends: React.FC = () => {
                       style={{
                         fontSize: l.size,
                         fontWeight: l.weight ?? 700,
-                        color: l.color ?? WHITE,
+                        color: l.color ?? '#F2F3F5',
                         letterSpacing: l.track ?? 0,
                         lineHeight: 1.15,
                         textAlign: 'center',
@@ -402,7 +545,7 @@ export const Legends: React.FC = () => {
             fontFamily: 'NotoArabic, sans-serif',
             fontWeight: 700,
             fontSize: 54,
-            color: GOLD,
+            color: '#E9B75A',
             opacity:
               interpolate(frame, [4, 24], [0, 1], CLAMP) * interpolate(frame, [116, 134], [1, 0], CLAMP),
             textShadow: '0 6px 30px rgba(0,0,0,0.9)',
@@ -421,18 +564,15 @@ export const Legends: React.FC = () => {
             textAlign: 'center',
             fontFamily: 'NotoArabic, sans-serif',
             fontWeight: 700,
-            fontSize: interpolate(frame, [1140, 1210], [40, 66], CLAMP),
-            color: GOLD,
-            opacity:
-              interpolate(frame, [20, 46], [0, 0.55], CLAMP) *
-              interpolate(frame, [1152, 1190], [1, 1], CLAMP),
+            fontSize: interpolate(frame, [def.frames - 300, def.frames - 230], [40, 66], CLAMP),
+            color: '#E9B75A',
+            opacity: interpolate(frame, [20, 46], [0, 0.55], CLAMP),
             letterSpacing: 3,
           }}
         >
           ما وراء الأسطورة
         </div>
 
-        {/* top hairline */}
         <div
           style={{
             position: 'absolute',
@@ -440,18 +580,16 @@ export const Legends: React.FC = () => {
             left: 300,
             right: 300,
             height: 2,
-            background: `linear-gradient(90deg, transparent, ${GOLD_DIM}, transparent)`,
+            background: 'linear-gradient(90deg, transparent, #A9843C, transparent)',
             opacity: 0.5,
           }}
         />
       </AbsoluteFill>
 
-      {/* grade: flash, vignette, grain */}
       <AbsoluteFill style={{backgroundColor: '#FFE9C4', opacity: flash}} />
       <AbsoluteFill
         style={{
-          background:
-            'radial-gradient(75% 55% at 50% 45%, rgba(0,0,0,0) 40%, rgba(0,0,0,0.55) 100%)',
+          background: 'radial-gradient(75% 55% at 50% 45%, rgba(0,0,0,0) 40%, rgba(0,0,0,0.55) 100%)',
         }}
       />
       <AbsoluteFill
@@ -462,13 +600,11 @@ export const Legends: React.FC = () => {
           mixBlendMode: 'overlay',
         }}
       />
-      <AbsoluteFill
-        style={{
-          backgroundColor: RED,
-          opacity: 0.05,
-          mixBlendMode: 'color',
-        }}
-      />
+      <AbsoluteFill style={{backgroundColor: '#B3231F', opacity: 0.05, mixBlendMode: 'color'}} />
     </AbsoluteFill>
   );
 };
+
+export const Kaka: React.FC = () => <PlayerVideo def={PLAYERS.kaka} />;
+export const Isco: React.FC = () => <PlayerVideo def={PLAYERS.isco} />;
+export const Kroos: React.FC = () => <PlayerVideo def={PLAYERS.kroos} />;
