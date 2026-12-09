@@ -1,0 +1,53 @@
+name: Render player films
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/Films.tsx'
+      - 'src/Root.tsx'
+      - 'public/img/**'
+      - 'public/audio/*-film.m4a'
+      - '.github/workflows/films.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - comp: KakaFilm
+            tag: kaka-film
+            title: "كاكا | ما وراء الأسطورة"
+          - comp: IscoFilm
+            tag: isco-film
+            title: "إيسكو | ما وراء الأسطورة"
+          - comp: KroosFilm
+            tag: kroos-film
+            title: "كروس | ما وراء الأسطورة"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install dependencies
+        run: npm ci
+      - name: Render ${{ matrix.comp }}
+        run: npx remotion render src/index.ts ${{ matrix.comp }} out/clip.mp4 --codec=h264 --crf=20
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.comp }}
+          path: out/clip.mp4
+      - name: Publish release asset
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release view "${{ matrix.tag }}" >/dev/null 2>&1 || \
+            gh release create "${{ matrix.tag }}" --title "${{ matrix.title }}" --notes "Vertical 1080x1920 short with voiceover, rendered by Remotion in GitHub Actions."
+          gh release upload "${{ matrix.tag }}" out/clip.mp4 --clobber

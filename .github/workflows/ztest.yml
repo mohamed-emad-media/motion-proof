@@ -1,15 +1,6 @@
 name: Render Zlatan-style test
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'src/ZTest.tsx'
-      - 'src/Root.tsx'
-      - 'src/lib.tsx'
-      - 'public/img/**'
-      - 'public/audio/kaka-test-mix.m4a'
-      - '.github/workflows/ztest.yml'
   workflow_dispatch:
 
 permissions:
