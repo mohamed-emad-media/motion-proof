@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'src/Films.tsx'
+      - 'src/KakaStory.tsx'
       - 'src/Root.tsx'
       - 'public/img/**'
       - 'public/audio/*-story.m4a'
@@ -21,15 +22,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - comp: KakaFilm
-            tag: kaka-story
+          - comp: KakaStory
+            tag: kaka-story-v2
             title: "كاكا | ما وراء الأسطورة"
-          - comp: IscoFilm
-            tag: isco-story
-            title: "إيسكو | ما وراء الأسطورة"
-          - comp: KroosFilm
-            tag: kroos-story
-            title: "كروس | ما وراء الأسطورة"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

@@ -6,6 +6,8 @@ import {CatTable} from './CatTable';
 import {Kaka, Isco, Kroos} from './Legends';
 import {KakaTest, ZTEST_FRAMES} from './ZTest';
 import {KakaFilm, KAKA_FRAMES, IscoFilm, ISCO_FRAMES, KroosFilm, KROOS_FRAMES} from './Films';
+import {KakaWarm, KAKA_WARM_FRAMES} from './KakaWarm';
+import {KakaStory} from './KakaStory';
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -20,6 +22,8 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="KakaFilm" component={KakaFilm} durationInFrames={KAKA_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="IscoFilm" component={IscoFilm} durationInFrames={ISCO_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="KroosFilm" component={KroosFilm} durationInFrames={KROOS_FRAMES} fps={30} width={1080} height={1920} />
+      <Composition id="KakaWarm" component={KakaWarm} durationInFrames={KAKA_WARM_FRAMES} fps={30} width={1080} height={1920} />
+      <Composition id="KakaStory" component={KakaStory} durationInFrames={1509} fps={30} width={1080} height={1920} />
     </>
   );
 };
