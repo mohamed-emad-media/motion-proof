@@ -263,7 +263,7 @@ export const PLAYERS: Record<string, PlayerDef> = {
         lines: [
           {t: '٦٧ مليون يورو', size: 118, delay: 0, color: '#E9B75A', weight: 700},
           {t: 'تاني أغلى صفقة في وقتها', size: 54, delay: 28},
-          {t: 'وجه من ميلان في يونيو ٢٠٠٩', size: 50, delay: 66, color: '#8FA0B4'},
+          {t: 'جاي من ميلان في يونيو ٢٠٠٩', size: 50, delay: 66, color: '#8FA0B4'},
         ],
       },
       {
