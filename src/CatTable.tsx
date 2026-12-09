@@ -47,7 +47,7 @@ const C = {
 const FLOOR_Y = 1310;
 const BENCH_TOP = 1130;
 const BENCH_BOTTOM = 1220;
-const CAT_X = 630;
+const CAT_X = 668;
 const CAT_FEET = 1380;
 
 type Expr = 'neutral' | 'smug' | 'wide';
@@ -194,7 +194,7 @@ type Prop = {
 const PROPS: Prop[] = [
   {id: 'bookWhite', x: 330, w: 72, h: 190, knock: 66, landY: 1352, vx: -110, spin: -420},
   {id: 'bookRed', x: 404, w: 74, h: 214, knock: 117, landY: 1338, vx: -150, spin: 380},
-  {id: 'mug', x: 462, w: 84, h: 104, knock: 177, landY: 1348, vx: -120, spin: -520},
+  {id: 'mug', x: 470, w: 80, h: 100, knock: 177, landY: 1348, vx: -120, spin: -520},
   {id: 'plant', x: 226, w: 160, h: 250, knock: 243, landY: 1332, vx: -10, spin: -72},
 ];
 
@@ -359,9 +359,9 @@ export const CatTable: React.FC = () => {
     ...blinkPhase.map((b) => interpolate(frame, [b, b + 3, b + 7], [0, 1, 0], CLAMP))
   );
 
-  // expression timeline
-  const expr: Expr =
-    frame >= 300 ? 'wide' : frame >= 72 ? 'smug' : frame >= 60 ? 'neutral' : 'neutral';
+  // expression timeline: wide-eyed at every impact, deadpan the rest of the time
+  const impact = PROPS.some((p) => frame >= p.knock - 2 && frame <= p.knock + 9);
+  const expr: Expr = impact ? 'wide' : frame >= 70 ? 'smug' : 'neutral';
 
   // paw push: one reach per knock
   const reach = Math.max(
