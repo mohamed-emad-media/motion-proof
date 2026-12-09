@@ -4,6 +4,7 @@ import {Proof} from './Proof';
 import {Bread} from './Bread';
 import {CatTable} from './CatTable';
 import {Kaka, Isco, Kroos} from './Legends';
+import {KakaTest, ZTEST_FRAMES} from './ZTest';
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -14,6 +15,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="Kaka" component={Kaka} durationInFrames={1500} fps={30} width={1080} height={1920} />
       <Composition id="Isco" component={Isco} durationInFrames={1560} fps={30} width={1080} height={1920} />
       <Composition id="Kroos" component={Kroos} durationInFrames={1620} fps={30} width={1080} height={1920} />
+      <Composition id="KakaTest" component={KakaTest} durationInFrames={ZTEST_FRAMES} fps={30} width={1080} height={1920} />
     </>
   );
 };

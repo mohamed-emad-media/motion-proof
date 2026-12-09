@@ -1,0 +1,41 @@
+name: Render Zlatan-style test
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/ZTest.tsx'
+      - 'src/Root.tsx'
+      - 'src/lib.tsx'
+      - 'public/img/**'
+      - 'public/audio/kaka-test-mix.m4a'
+      - '.github/workflows/ztest.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install dependencies
+        run: npm ci
+      - name: Render KakaTest
+        run: npx remotion render src/index.ts KakaTest out/kaka-ztest.mp4 --codec=h264 --crf=20
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: kaka-ztest
+          path: out/kaka-ztest.mp4
+      - name: Publish release asset
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release view kaka-ztest >/dev/null 2>&1 || \
+            gh release create kaka-ztest --title "كاكا | تجربة ستايل سينمائي" --notes "14-second Zlatan-style test clip with voiceover."
+          gh release upload kaka-ztest out/kaka-ztest.mp4 --clobber
