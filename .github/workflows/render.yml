@@ -19,20 +19,25 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Render legends trio (48s)
+        run: npx remotion render src/index.ts Legends out/legends-trio.mp4 --codec=h264 --crf=20
+
       - name: Render Fodoul cat reel (14s)
         run: npx remotion render src/index.ts CatTable out/cat-table.mp4 --codec=h264 --crf=20
-
-      - name: Render proof clip
-        run: npx remotion render src/index.ts Proof out/proof.mp4 --codec=h264 --crf=22 --scale=0.65
-
-      - name: Render bread explainer
-        run: npx remotion render src/index.ts Bread out/bread.mp4 --codec=h264 --crf=23
 
       - name: Upload videos
         uses: actions/upload-artifact@v4
         with:
           name: videos
           path: out/*.mp4
+
+      - name: Publish the legends trio as a release asset
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release view legends-trio-48s >/dev/null 2>&1 || \
+            gh release create legends-trio-48s --title "ما وراء الأسطورة — نفس الباب، تلات نهايات" --notes "48s 1080x1920 dark-cinematic trio video (Kaká, Isco, Kroos) rendered by Remotion in GitHub Actions."
+          gh release upload legends-trio-48s out/legends-trio.mp4 --clobber
 
       - name: Publish the cat reel as a release asset
         env:
