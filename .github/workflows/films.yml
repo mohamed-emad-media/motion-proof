@@ -7,7 +7,7 @@ on:
       - 'src/Films.tsx'
       - 'src/Root.tsx'
       - 'public/img/**'
-      - 'public/audio/*-film.m4a'
+      - 'public/audio/*-story.m4a'
       - '.github/workflows/films.yml'
   workflow_dispatch:
 
@@ -22,13 +22,13 @@ jobs:
       matrix:
         include:
           - comp: KakaFilm
-            tag: kaka-film
+            tag: kaka-story
             title: "كاكا | ما وراء الأسطورة"
           - comp: IscoFilm
-            tag: isco-film
+            tag: isco-story
             title: "إيسكو | ما وراء الأسطورة"
           - comp: KroosFilm
-            tag: kroos-film
+            tag: kroos-story
             title: "كروس | ما وراء الأسطورة"
     steps:
       - uses: actions/checkout@v4

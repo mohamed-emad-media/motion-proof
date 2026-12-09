@@ -147,101 +147,102 @@ const Film: React.FC<{audio: string; shots: Shot[]; lines: LineT[]; body: number
   </AbsoluteFill>
 );
 
+
 const SHOTS_KAKA: Shot[] = [
-  {src: 'img/z-figure.png', start: 0, end: 142, z: [1.04, 1.16], y: [8, -14]},
-  {src: 'img/z-gold.png', start: 142, end: 209, z: [1.04, 1.16], y: [8, -14]},
-  {src: 'img/z-tunnel.png', start: 209, end: 296, z: [1.04, 1.16], y: [8, -14]},
-  {src: 'img/z-shoulders.png', start: 296, end: 361, z: [1.04, 1.16], y: [8, -14]},
-  {src: 'img/z-injury.png', start: 361, end: 505, z: [1.04, 1.16], y: [8, -14]},
-  {src: 'img/z-stadium.png', start: 505, end: 606, z: [1.04, 1.16], y: [8, -14]},
-  {src: 'img/z-cup.png', start: 606, end: 687, z: [1.04, 1.16], y: [8, -14]},
-  {src: 'img/z-walkaway.png', start: 687, end: 1174, z: [1.04, 1.16], y: [8, -14]},
+  {src: 'img/z-figure.png', start: 0, end: 136, z: [1.04, 1.16], y: [8, -14]},
+  {src: 'img/z-gold.png', start: 136, end: 283, z: [1.04, 1.16], y: [8, -14]},
+  {src: 'img/z-tunnel.png', start: 283, end: 506, z: [1.04, 1.16], y: [8, -14]},
+  {src: 'img/z-injury.png', start: 506, end: 699, z: [1.04, 1.16], y: [8, -14]},
+  {src: 'img/z-stadium.png', start: 699, end: 882, z: [1.04, 1.16], y: [8, -14]},
+  {src: 'img/z-cup.png', start: 882, end: 1048, z: [1.04, 1.16], y: [8, -14]},
+  {src: 'img/z-walkaway.png', start: 1048, end: 1425, z: [1.04, 1.16], y: [8, -14]},
 ];
 
 const LINES_KAKA: LineT[] = [
-  {t: 'كاكا', from: 0, to: 24, size: 96, hero: true},
-  {t: 'دخل ريال مدريد وهو أحسن لاعب في العالم', from: 24, to: 142, size: 62, hero: false},
-  {t: '٢٠٠٧ · الكرة الذهبية', from: 142, to: 209, size: 78, hero: false},
-  {t: '٢٠٠٩ · من ميلان للريال', from: 209, to: 258, size: 62, hero: false},
-  {t: '٦٧ مليون يورو', from: 258, to: 296, size: 96, hero: true},
-  {t: 'تاني أغلى صفقة بعد زيدان', from: 296, to: 361, size: 62, hero: false},
-  {t: 'الحكاية مكانتش سهلة', from: 361, to: 423, size: 78, hero: false},
-  {t: 'جراحة غيّبته ٨ شهور', from: 423, to: 505, size: 78, hero: false},
-  {t: '١٢٠ ماتش · ٢٩ هدف · ٣٢ أسيست', from: 505, to: 606, size: 62, hero: false},
-  {t: 'كأس الملك ٢٠١١ · الليجا ٢٠١٢', from: 606, to: 687, size: 62, hero: false},
-  {t: 'ومشي سنة ٢٠١٣', from: 687, to: 733, size: 78, hero: false},
-  {t: 'كاكا مكانش فاشل', from: 733, to: 857, size: 96, hero: true},
-  {t: 'كان راجل ركبته خلصت بدري', from: 857, to: 980, size: 62, hero: false},
-  {t: 'ما تنساش تتابعني · قولي القصة الجاية عن مين', from: 980, to: 1147, size: 62, hero: false},
+  {t: 'كاكا', from: 0, to: 31, size: 96, hero: true},
+  {t: 'الراجل اللي دخل ريال مدريد وهو أحسن لاعب في العالم', from: 31, to: 136, size: 56, hero: false},
+  {t: 'في ميلان كان أسطورة', from: 136, to: 202, size: 72, hero: false},
+  {t: 'دوري أبطال ٢٠٠٧ · كورة ذهبية ٢٠٠٧', from: 202, to: 283, size: 56, hero: false},
+  {t: '٢٠٠٩ · الريال دفع ٦٧ مليون يورو', from: 283, to: 411, size: 74, hero: true},
+  {t: 'تاني أغلى صفقة في التاريخ', from: 411, to: 479, size: 72, hero: false},
+  {t: 'بعد زيدان', from: 479, to: 506, size: 96, hero: true},
+  {t: 'أول موسم كان كويس', from: 506, to: 553, size: 88, hero: false},
+  {t: 'بس بعدها الركبة', from: 553, to: 589, size: 88, hero: false},
+  {t: 'جراحة ٢٠١٠ · غيّبته ٨ شهور', from: 589, to: 699, size: 72, hero: false},
+  {t: '٤ سنين · ١٢٠ ماتش', from: 699, to: 790, size: 74, hero: true},
+  {t: '٢٩ هدف · ٣٢ أسيست', from: 790, to: 882, size: 88, hero: false},
+  {t: 'كأس الملك ٢٠١١', from: 882, to: 932, size: 88, hero: false},
+  {t: 'والليجا ٢٠١٢ بـ١٠٠ نقطة', from: 932, to: 1048, size: 72, hero: false},
+  {t: 'مشي ٢٠١٣ · رجع ميلان', from: 1048, to: 1115, size: 72, hero: false},
+  {t: 'وبعدها أورلاندو', from: 1115, to: 1165, size: 88, hero: false},
+  {t: 'كاكا مكانش فاشل', from: 1165, to: 1215, size: 96, hero: true},
+  {t: 'كان راجل ركبته خلصت بدري', from: 1215, to: 1292, size: 72, hero: false},
+  {t: 'ما تنساش تتابعني · قولي القصة الجاية عن مين', from: 1292, to: 1425, size: 56, hero: false},
 ];
 
 export const KakaFilm: React.FC = () => (
-  <Film audio="audio/kaka-film.m4a" shots={SHOTS_KAKA} lines={LINES_KAKA} body={1174} />
+  <Film audio="audio/kaka-story.m4a" shots={SHOTS_KAKA} lines={LINES_KAKA} body={1425} />
 );
 
-export const KAKA_FRAMES = 1210;
+export const KAKA_FRAMES = 1461;
 
 const SHOTS_ISCO: Shot[] = [
-  {src: 'img/z-figure.png', start: 0, end: 155, z: [1.04, 1.16], y: [8, -14]},
-  {src: 'img/z-net.png', start: 155, end: 242, z: [1.04, 1.16], y: [8, -14]},
-  {src: 'img/z-stadium.png', start: 242, end: 342, z: [1.04, 1.16], y: [8, -14]},
-  {src: 'img/z-cup.png', start: 342, end: 380, z: [1.04, 1.16], y: [8, -14]},
-  {src: 'img/z-medals.png', start: 380, end: 512, z: [1.04, 1.16], y: [8, -14]},
-  {src: 'img/z-shoulders.png', start: 512, end: 610, z: [1.04, 1.16], y: [8, -14]},
-  {src: 'img/z-tunnel.png', start: 610, end: 657, z: [1.04, 1.16], y: [8, -14]},
-  {src: 'img/z-walkaway.png', start: 657, end: 931, z: [1.04, 1.16], y: [8, -14]},
+  {src: 'img/z-figure.png', start: 0, end: 174, z: [1.04, 1.16], y: [8, -14]},
+  {src: 'img/z-net.png', start: 174, end: 274, z: [1.04, 1.16], y: [8, -14]},
+  {src: 'img/z-crowd.png', start: 274, end: 429, z: [1.04, 1.16], y: [8, -14]},
+  {src: 'img/z-medals.png', start: 429, end: 625, z: [1.04, 1.16], y: [8, -14]},
+  {src: 'img/z-shoulders.png', start: 625, end: 767, z: [1.04, 1.16], y: [8, -14]},
+  {src: 'img/z-tunnel.png', start: 767, end: 915, z: [1.04, 1.16], y: [8, -14]},
+  {src: 'img/z-walkaway.png', start: 915, end: 1197, z: [1.04, 1.16], y: [8, -14]},
 ];
 
 const LINES_ISCO: LineT[] = [
-  {t: 'إيسكو · ٢٠١٣', from: 0, to: 93, size: 96, hero: true},
-  {t: 'من مالاجا وعمره ٢١ سنة', from: 93, to: 155, size: 62, hero: false},
-  {t: 'أول ماتش: هدف وفوز على بيتيس', from: 155, to: 242, size: 62, hero: false},
-  {t: '٩ سنين في الريال', from: 242, to: 295, size: 96, hero: true},
-  {t: '٣٥٣ ماتش · ٥٣ هدف', from: 295, to: 342, size: 78, hero: false},
-  {t: 'و١٩ بطولة', from: 342, to: 380, size: 96, hero: true},
-  {t: '٥ دوري أبطال · ٤ كأس عالم', from: 380, to: 464, size: 62, hero: false},
-  {t: 'و٣ لاليجا', from: 464, to: 512, size: 78, hero: false},
-  {t: '٢٠١٧ · أحسن لاعب في السوبر', from: 512, to: 610, size: 62, hero: false},
-  {t: '٢٠٢٢ · مشي', from: 610, to: 657, size: 78, hero: false},
-  {t: 'مكانش النجم الأول · بس كل مدرب كان محتاجه', from: 657, to: 760, size: 62, hero: false},
-  {t: 'ما تنساش تتابعني · قولي القصة الجاية عن مين', from: 760, to: 904, size: 62, hero: false},
+  {t: 'إيسكو', from: 0, to: 48, size: 96, hero: true},
+  {t: 'وصل الريال سنة ٢٠١٣ · من مالاجا وعمره ٢١ سنة', from: 48, to: 174, size: 56, hero: false},
+  {t: 'أول ماتش: هدف وفوز على بيتيس', from: 174, to: 274, size: 72, hero: false},
+  {t: '٢٠١٤ · نجم نهائي كأس الملك ضد برشلونة', from: 274, to: 429, size: 56, hero: false},
+  {t: '٩ سنين · ٣٥٣ ماتش · ٥٣ هدف', from: 429, to: 526, size: 74, hero: true},
+  {t: 'و١٩ بطولة · منهم ٥ دوري أبطال', from: 526, to: 625, size: 72, hero: false},
+  {t: '٢٠١٧ · أحسن لاعب في السوبر الأوروبي', from: 625, to: 767, size: 56, hero: false},
+  {t: '٢٠٢٢ · مشي', from: 767, to: 819, size: 96, hero: true},
+  {t: 'إشبيلية · وبعدها بيتيس', from: 819, to: 915, size: 72, hero: false},
+  {t: 'مكانش النجم الأول', from: 915, to: 945, size: 88, hero: false},
+  {t: 'بس كل مدرب كان محتاجه', from: 945, to: 1049, size: 72, hero: false},
+  {t: 'ما تنساش تتابعني · قولي القصة الجاية عن مين', from: 1049, to: 1197, size: 56, hero: false},
 ];
 
 export const IscoFilm: React.FC = () => (
-  <Film audio="audio/isco-film.m4a" shots={SHOTS_ISCO} lines={LINES_ISCO} body={931} />
+  <Film audio="audio/isco-story.m4a" shots={SHOTS_ISCO} lines={LINES_ISCO} body={1197} />
 );
 
-export const ISCO_FRAMES = 967;
+export const ISCO_FRAMES = 1233;
 
 const SHOTS_KROOS: Shot[] = [
-  {src: 'img/z-figure.png', start: 0, end: 99, z: [1.04, 1.16], y: [8, -14]},
-  {src: 'img/z-stadium.png', start: 99, end: 202, z: [1.04, 1.16], y: [8, -14]},
-  {src: 'img/z-cup.png', start: 202, end: 240, z: [1.04, 1.16], y: [8, -14]},
-  {src: 'img/z-trophyraise.png', start: 240, end: 346, z: [1.04, 1.16], y: [8, -14]},
-  {src: 'img/z-tunnel.png', start: 346, end: 435, z: [1.04, 1.16], y: [8, -14]},
-  {src: 'img/z-trophyraise.png', start: 435, end: 472, z: [1.04, 1.16], y: [8, -14]},
-  {src: 'img/z-shoulders.png', start: 472, end: 590, z: [1.04, 1.16], y: [8, -14]},
-  {src: 'img/z-boots.png', start: 590, end: 688, z: [1.04, 1.16], y: [8, -14]},
-  {src: 'img/z-walkaway.png', start: 688, end: 859, z: [1.04, 1.16], y: [8, -14]},
+  {src: 'img/z-figure.png', start: 0, end: 175, z: [1.04, 1.16], y: [8, -14]},
+  {src: 'img/z-stadium.png', start: 175, end: 270, z: [1.04, 1.16], y: [8, -14]},
+  {src: 'img/z-cup.png', start: 270, end: 354, z: [1.04, 1.16], y: [8, -14]},
+  {src: 'img/z-trophyraise.png', start: 354, end: 639, z: [1.04, 1.16], y: [8, -14]},
+  {src: 'img/z-crowd.png', start: 639, end: 789, z: [1.04, 1.16], y: [8, -14]},
+  {src: 'img/z-boots.png', start: 789, end: 933, z: [1.04, 1.16], y: [8, -14]},
+  {src: 'img/z-walkaway.png', start: 933, end: 1041, z: [1.04, 1.16], y: [8, -14]},
 ];
 
 const LINES_KROOS: LineT[] = [
-  {t: 'كروس · من بايرن ميونخ ٢٠١٤', from: 0, to: 99, size: 96, hero: true},
-  {t: '١٠ سنين', from: 99, to: 144, size: 96, hero: true},
-  {t: '٤٦٥ ماتش', from: 144, to: 202, size: 78, hero: false},
-  {t: '٢٨ هدف · ٢٣ بطولة', from: 202, to: 240, size: 78, hero: false},
-  {t: '٥ دوري أبطال مع الريال', from: 240, to: 296, size: 62, hero: false},
-  {t: 'بدأ الخمس نهائيات كلها أساسي', from: 296, to: 346, size: 62, hero: false},
-  {t: '٢٠٢٤ · آخر ماتش في حياته', from: 346, to: 435, size: 62, hero: false},
-  {t: 'دوري الأبطال السادس', from: 435, to: 472, size: 96, hero: true},
-  {t: 'رقم قياسي مشترك', from: 472, to: 516, size: 78, hero: false},
-  {t: 'مع خينتو وكارفخال ومودريتش وناتشو', from: 516, to: 590, size: 62, hero: false},
-  {t: 'وبعدها علّق الشوز', from: 590, to: 688, size: 78, hero: false},
-  {t: 'ما تنساش تتابعني · قولي القصة الجاية عن مين', from: 688, to: 832, size: 62, hero: false},
+  {t: 'كروس', from: 0, to: 45, size: 96, hero: true},
+  {t: '٢٠١٤ · من بايرن ميونخ بعد كأس العالم', from: 45, to: 175, size: 56, hero: false},
+  {t: 'أول ماتش: السوبر الأوروبي ضد إشبيلية', from: 175, to: 270, size: 56, hero: false},
+  {t: '١٠ سنين · ٤٦٥ ماتش', from: 270, to: 354, size: 74, hero: true},
+  {t: '٢٨ هدف · ٢٣ بطولة', from: 354, to: 435, size: 88, hero: false},
+  {t: '٥ دوري أبطال · بدأ الخمس نهائيات', from: 435, to: 498, size: 56, hero: false},
+  {t: '٢٠٢٤ · آخر ماتش في حياته', from: 498, to: 639, size: 74, hero: true},
+  {t: 'رفع السادس · رقم قياسي مشترك مع خينتو وكارفخال ومودريتش وناتشو', from: 639, to: 789, size: 56, hero: false},
+  {t: 'وبعدها علّق الشوز', from: 789, to: 825, size: 88, hero: false},
+  {t: 'كروس مكانش بيلعب كورة · كان بيمشي الملعب', from: 825, to: 933, size: 74, hero: true},
+  {t: 'ما تنساش تتابعني · قولي القصة الجاية عن مين', from: 933, to: 1041, size: 56, hero: false},
 ];
 
 export const KroosFilm: React.FC = () => (
-  <Film audio="audio/kroos-film.m4a" shots={SHOTS_KROOS} lines={LINES_KROOS} body={859} />
+  <Film audio="audio/kroos-story.m4a" shots={SHOTS_KROOS} lines={LINES_KROOS} body={1041} />
 );
 
-export const KROOS_FRAMES = 895;
+export const KROOS_FRAMES = 1077;
