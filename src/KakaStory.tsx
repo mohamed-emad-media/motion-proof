@@ -141,7 +141,7 @@ const Body: React.FC<{audio: string; shots: Shot[]; lines: LineT[]; total: numbe
 const Film: React.FC<{audio: string; shots: Shot[]; lines: LineT[]; body: number}> = ({audio, shots, lines, body}) => (
   <AbsoluteFill style={{backgroundColor: '#04070c'}}>
     <Opener />
-    <Sequence from={OPEN_FRAMES} layout="none">
+    <Sequence from={OPEN_FRAMES} durationInFrames={1398} layout="none">
       <Body audio={audio} shots={shots} lines={lines} total={body} />
     </Sequence>
   </AbsoluteFill>
@@ -206,10 +206,10 @@ const EndCard: React.FC = () => {
 export const KakaStory: React.FC = () => (
   <AbsoluteFill style={{backgroundColor: '#04070c'}}>
     <Opener />
-    <Sequence from={OPEN_FRAMES} layout="none">
+    <Sequence from={OPEN_FRAMES} durationInFrames={1398} layout="none">
       <Body audio="audio/kaka-story.m4a" shots={SHOTS_KAKA} lines={LINES_KAKA} total={1398} />
     </Sequence>
-    <Sequence from={OPEN_FRAMES + 1398} layout="none">
+    <Sequence from={OPEN_FRAMES + 1398} durationInFrames={75} layout="none">
       <EndCard />
     </Sequence>
   </AbsoluteFill>
